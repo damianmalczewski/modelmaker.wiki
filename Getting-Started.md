@@ -83,7 +83,7 @@ Per-schema overrides are possible too, see [Feature Configuration](Feature-Confi
 `generateModelJava` runs before compilation and writes:
 
 ```
-src/main/model/java/com/example/dto/Person.java
+build/generated/sources/modelmaker/java/main/com/example/dto/Person.java
 ```
 
 That directory is registered as a source directory of the `main` source set, so `javac` picks it up with no extra
@@ -91,14 +91,15 @@ configuration.
 
 ## Where the output goes
 
-By default, generated sources are written **into the project tree** (`src/main/model/java`), so they are meant to be
-reviewed and checked into version control - the diff of a schema change is visible in the generated code.
+By default, generated sources are throwaway build output under `build/generated/sources/modelmaker`, the way most
+code generators behave - nothing to commit, nothing to keep in sync.
 
-To keep them out of the tree instead:
+To write them **into the project tree** instead, next to the schemas, where they are reviewed and checked into
+version control - so the diff of a schema change is visible in the generated code:
 
 ```kotlin
 modelmaker {
-    src { enabled = false }  // writes build/generated/sources/modelmaker/java/main
+    src { enabled = true }  // writes src/main/model/{java,kotlin}
 }
 ```
 

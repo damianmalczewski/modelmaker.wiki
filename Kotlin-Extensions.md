@@ -80,10 +80,10 @@ public inline fun Kit.Contact.mutate(block: Kit.Contact.BuilderMutator.() -> Uni
 
 ## Where the file lands
 
-| `src.enabled`    | Kotlin output                                    |
-|------------------|--------------------------------------------------|
-| `true` (default) | `src/main/model/kotlin`                          |
-| `false`          | `build/generated/sources/modelmaker/kotlin/main` |
+| `src.enabled`     | Kotlin output                                    |
+|-------------------|--------------------------------------------------|
+| `false` (default) | `build/generated/sources/modelmaker/kotlin/main` |
+| `true`            | `src/main/model/kotlin`                          |
 
 The directory is registered on the `main` source set, so the Kotlin plugin compiles it with no extra configuration.
 

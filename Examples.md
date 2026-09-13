@@ -52,9 +52,9 @@ the Java. `Kit` holds a `$ref` to `Widget`, showing that each type gets its own 
 
 ## Reading the generated output
 
-Each example uses the default `src.enabled = true`, so the generated code is **checked into the repository** under
-`src/main/model/java` (and `src/main/model/kotlin`). Read it side by side with the schema in `src/main/model` - it is
-the fastest way to see what a keyword does:
+Each example opts into `src { enabled = true }`, so the generated code is **checked into the repository** under
+`src/main/model/java` (and `src/main/model/kotlin`) rather than left under `build/`. Read it side by side with the
+schema in `src/main/model` - it is the fastest way to see what a keyword does:
 
 ```
 examples/example-openapi/src/main/model/

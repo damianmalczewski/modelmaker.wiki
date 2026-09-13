@@ -67,9 +67,10 @@ modelmaker {
 
 ```
 src/main/model/
-├── com.example.dto.Person.json      ← you write this
-└── java/
-    └── com/example/dto/Person.java  ← ModelMaker writes this
+└── com.example.dto.Person.json                  ← you write this
+
+build/generated/sources/modelmaker/java/main/
+└── com/example/dto/Person.java                  ← ModelMaker writes this
 ```
 
 ## Scope and limits

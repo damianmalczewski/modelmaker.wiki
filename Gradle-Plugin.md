@@ -41,7 +41,7 @@ modelmaker {
 ```
 
 - **`schemas { directory }`** - default `src/main/model`. Where schema files are read from; it need not exist.
-- **`src { enabled }`** - default `true`. Write generated sources into the project tree rather than under `build/`.
+- **`src { enabled }`** - default `false`. Write generated sources into the project tree rather than under `build/`.
 - **`kotlin { enabled }`** - default `false`. Generate `mutate { }` extensions, see
   [Kotlin Extensions](Kotlin-Extensions).
 - **`features { }`** - all off by default. See [Feature Configuration](Feature-Configuration).
@@ -54,14 +54,17 @@ are free to use for grouping - the package comes from `title`, not from the path
 The directory need not exist: a project that applies the plugin without any schemas builds normally.
 
 ```
-src/main/model/
+src/main/model/                        ← schemas
 ├── com.example.dto.Address.json
-├── com.example.dto.Customer.json
-└── java/                              ← generated output (src.enabled = true)
-    └── com/example/dto/
-        ├── Address.java
-        └── Customer.java
+└── com.example.dto.Customer.json
+
+build/generated/sources/modelmaker/    ← generated output (the default)
+└── java/main/com/example/dto/
+    ├── Address.java
+    └── Customer.java
 ```
+
+With `src { enabled = true }` the output moves next to the schemas instead, into `src/main/model/java`.
 
 If the directory holds no schemas - or does not exist - the tasks log `No model schemas found in ...` and remove
 their output directory instead of leaving an empty one behind.
@@ -111,16 +114,16 @@ This is the middle level of the precedence chain described in
 
 ## Output locations
 
-| `src.enabled`    | Java                                           | Kotlin                                           |
-|------------------|------------------------------------------------|--------------------------------------------------|
-| `true` (default) | `src/main/model/java`                          | `src/main/model/kotlin`                          |
-| `false`          | `build/generated/sources/modelmaker/java/main` | `build/generated/sources/modelmaker/kotlin/main` |
+| `src.enabled`     | Java                                           | Kotlin                                           |
+|-------------------|------------------------------------------------|--------------------------------------------------|
+| `false` (default) | `build/generated/sources/modelmaker/java/main` | `build/generated/sources/modelmaker/kotlin/main` |
+| `true`            | `<schemas>/java`                               | `<schemas>/kotlin`                               |
 
 Both directories are added to the `main` source set. `javac` compiles the `.java`; the Kotlin plugin, when applied,
 compiles the `.kt`.
 
-With `src.enabled = true` the generated code is part of the repository - a schema change shows up as a reviewable diff.
-Exclude it from formatting tools that would otherwise fight the generator:
+With `src.enabled = true` the generated code is part of the repository - a schema change shows up as a reviewable
+diff - and it needs excluding from formatting tools that would otherwise fight the generator:
 
 ```kotlin
 spotless {

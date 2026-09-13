@@ -20,9 +20,9 @@ or a nested type name.
 
 ### Should generated sources be checked in?
 
-That is the default (`src.enabled = true`), and it is a deliberate choice: a schema change shows up as a reviewable
-diff in the generated code. If you would rather not, set `src { enabled = false }` and the output moves under
-`build/generated`. See [Gradle Plugin](Gradle-Plugin#output-locations).
+Not by default - generated sources go under `build/generated`, like any other build output. Set
+`src { enabled = true }` if you want them in the source tree, which some projects prefer because a schema change then
+shows up as a reviewable diff in the generated code. See [Gradle Plugin](Gradle-Plugin#output-locations).
 
 ### Can I edit the generated code?
 
